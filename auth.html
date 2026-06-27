@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autenticación • VireLabs × FIFA26 Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+    <div class="watermark-bg">VireLabs</div>
+
+    <div class="auth-container">
+        <div class="auth-header-brand">VireLabs <span>× FIFA26</span></div>
+        <div id="auth-toast" class="auth-toast hidden"></div>
+
+        <div class="auth-card-wrapper" id="auth-wrapper">
+            
+            <!-- FORMULARIO DE LOGIN -->
+            <div class="auth-form-box login-box" id="login-box">
+                <h2>Bienvenido de nuevo</h2>
+                <p class="auth-subtitle">¡Nos alegra verte otra vez!</p>
+
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="login-identifier">Correo electrónico o Usuario</label>
+                        <input type="text" id="login-identifier" required placeholder="tu@email.com o usuario">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+
+                    <div class="auth-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="login-remember">
+                            <span class="checkmark"></span>
+                            Recordarme
+                        </label>
+                        <a href="#" class="forgot-link" id="forgot-password">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+                </form>
+
+                <p class="auth-switch-text">
+                    ¿Necesitas una cuenta? <a href="#" id="go-to-register">Registrarse</a>
+                </p>
+            </div>
+
+            <!-- FORMULARIO DE REGISTRO -->
+            <div class="auth-form-box register-box hidden" id="register-box">
+                <h2>Crear una cuenta</h2>
+                <p class="auth-subtitle">Comienza tu camino hacia el liderato mundial</p>
+
+                <form id="register-form">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="reg-name">Nombre completo</label>
+                            <input type="text" id="reg-name" required placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-username">Nombre de usuario</label>
+                            <input type="text" id="reg-username" required placeholder="johndoe26">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="reg-email">Correo electrónico</label>
+                        <input type="email" id="reg-email" required placeholder="tu@email.com">
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="reg-password">Contraseña</label>
+                            <input type="password" id="reg-password" required placeholder="Mín. 8 caracteres">
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-confirm">Confirmar contraseña</label>
+                            <input type="password" id="reg-confirm" required placeholder="Repite contraseña">
+                        </div>
+                    </div>
+
+                    <div class="input-grid grid-align">
+                        <div class="input-group">
+                            <label for="reg-country">País</label>
+                            <select id="reg-country" required>
+                                <option value="" disabled selected>Selecciona tu país</option>
+                                <option value="España">España</option>
+                                <option value="México">México</option>
+                                <option value="Argentina">Argentina</option>
+                                <option value="Colombia">Colombia</option>
+                                <option value="Estados Unidos">Estados Unidos</option>
+                                <option value="Canadá">Canadá</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Avatar de perfil</label>
+                            <div class="avatar-upload-wrapper">
+                                <label for="reg-avatar" class="avatar-label">Subir imagen</label>
+                                <input type="file" id="reg-avatar" accept="image/*">
+                                <span id="avatar-filename" class="filename-text">Ninguna seleccionada</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="auth-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="reg-terms" required>
+                            <span class="checkmark"></span>
+                            Acepto los términos y condiciones de la plataforma
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Crear Cuenta</button>
+                </form>
+
+                <p class="auth-switch-text">
+                    ¿Ya tienes cuenta? <a href="#" id="go-to-login">Iniciar sesión</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

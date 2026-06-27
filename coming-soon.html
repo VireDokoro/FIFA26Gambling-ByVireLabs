@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 3 Próximamente • VireLabs × FIFA26 Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="coming-soon-page">
+
+    <div class="watermark-bg">VireLabs</div>
+
+    <div class="cs-container">
+        <div class="logo cs-logo">VireLabs <span>× FIFA26</span></div>
+        <div class="cs-card">
+            <span class="cs-badge">Acceso Autorizado</span>
+            <h2>Dashboard disponible en la Fase 3</h2>
+            <p>Tu sesión se ha validado correctamente a través de LocalStorage. El backend y los paneles de predicción interactivos se desplegarán por completo en la siguiente fase de desarrollo.</p>
+            <div class="user-preview" id="user-preview"></div>
+            <button class="btn btn-secondary" id="btn-logout">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const activeUser = JSON.parse(localStorage.getItem('virelabs_active_user'));
+            if (!activeUser) {
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            const preview = document.getElementById('user-preview');
+            const avatarImg = activeUser.avatar ? `<img src="${activeUser.avatar}" class="cs-avatar" />` : '<div class="cs-avatar-placeholder">⚽</div>';
+            
+            preview.innerHTML = `
+                ${avatarImg}
+                <div>
+                    <strong>${activeUser.name}</strong>
+                    <span>@${activeUser.username} • ${activeUser.country}</span>
+                </div>
+            `;
+
+            document.getElementById('btn-logout').addEventListener('click', () => {
+                localStorage.removeItem('virelabs_active_user');
+                window.location.href = 'auth.html';
+            });
+        });
+    </script>
+</body>
+</html>
